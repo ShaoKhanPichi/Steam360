@@ -69,23 +69,23 @@ export default function PublicProfileAchievements() {
   if (!username) return null;
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-8 text-white">
+    <section className="mx-auto max-w-4xl px-4 py-8 text-slate-900">
       <h1 className="text-2xl font-bold text-emerald-300">{username}&apos;s Achievements</h1>
-      {loading && <p className="mt-3 text-zinc-400">Loading unlocked achievements…</p>}
+      {loading && <p className="mt-3 text-slate-700">Loading unlocked achievements…</p>}
       {error && <p className="mt-3 text-red-400">{error}</p>}
       {!loading && !error && (
         <div className="mt-4">
-          <p className="text-sm text-zinc-300">
+          <p className="text-sm text-slate-700">
             Unlocked: <strong>{achievements.length}</strong>
           </p>
           {achievements.length === 0 ? (
-            <p className="mt-3 text-zinc-400">No achievements unlocked yet.</p>
+            <p className="mt-3 text-slate-700">No achievements unlocked yet.</p>
           ) : (
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {achievements.map((id) => (
                 <li
                   key={id}
-                  className="rounded border border-emerald-500/40 bg-black/70 px-4 py-3 text-sm"
+                  className="rounded border border-emerald-500/40 bg-white/90 px-4 py-3 text-sm"
                 >
                   <span className="font-semibold text-emerald-300">✓ </span>
                   {id}
@@ -98,3 +98,4 @@ export default function PublicProfileAchievements() {
     </section>
   );
 }
+

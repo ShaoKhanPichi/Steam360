@@ -9,46 +9,93 @@
   --blades-text-muted: #b5c2b6;
 }
 
-/* shao-side-blades-fix */
-@media (min-width: 900px) {
-  .blades-shell,
-  nav[class*="blade"],
-  header:has(a[href*="/leaderboard"]) {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 220px;
-    height: 100vh;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 0.5rem;
-    padding: 1rem 0.75rem;
-    z-index: 40;
-    overflow-y: auto;
-  }
-  body:has(nav[class*="blade"]),
-  body:has(header:has(a[href*="/leaderboard"])) {
-    padding-left: 220px;
-    overflow-x: hidden;
-  }
-}
-
-nav a,
-nav button,
-[class*="blade"] > * {
-  max-width: 100% !important;
-  width: auto;
-  flex: 0 0 auto !important;
-  background-size: cover !important;
-  background-position: center !important;
-  white-space: nowrap;
-}
-
 /* Keep large decorative side arcs from overflowing or doubling */
 body::before,
 body::after {
   max-width: 18vw;
   pointer-events: none;
+}
+
+/* shao-blades-light-v2 */
+:root {
+  --blade-silver-light: #f3f5f8;
+  --blade-silver-mid: #cfd6df;
+  --blade-chrome-edge: #8d97a5;
+  --blade-active-red: #d92b1e;
+  --blade-ink: #171b21;
+}
+
+body {
+  background: linear-gradient(180deg, #eef2f6 0%, #dce3ea 100%) !important;
+  color: var(--blade-ink) !important;
+  overflow-x: hidden;
+}
+
+/* Undo the earlier cramped 220px left-squish override */
+@media (min-width: 900px) {
+  .blades-shell,
+  nav[class*="blade"],
+  header:has(a[href*="/leaderboard"]) {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 0.65rem 1.25rem !important;
+    background: linear-gradient(180deg, #ffffff 0%, #d8dfe8 52%, #b9c3d0 100%) !important;
+    border-bottom: 2px solid var(--blade-chrome-edge) !important;
+    box-shadow: inset 0 1px 0 #ffffff, 0 4px 14px rgba(15, 23, 42, 0.14) !important;
+  }
+
+  body:has(nav[class*="blade"]),
+  body:has(header:has(a[href*="/leaderboard"])) {
+    padding-left: 0 !important;
+  }
+}
+
+/* Curved vertical blade tabs on the outer edges */
+.blade-rail-left,
+.blade-rail-right {
+  position: fixed;
+  top: 56px;
+  bottom: 44px;
+  z-index: 30;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.blade-rail-left { left: 0; }
+.blade-rail-right { right: 0; }
+
+.blade-tab {
+  writing-mode: vertical-rl;
+  padding: 18px 8px;
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(180deg, #f8fafc 0%, #cfd7e2 60%, #aeb9c7 100%);
+  border: 1px solid #9aa5b4;
+  color: #27303f;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 1px 0 #fff, 2px 0 8px rgba(0, 0, 0, 0.14);
+}
+
+.blade-tab.is-active {
+  background: linear-gradient(180deg, #ff5a4d 0%, #d92b1e 65%, #9e170e 100%);
+  color: #ffffff;
+  border-color: #7f1109;
+}
+
+/* Glossy content panels so text stays readable on the light theme */
+main,
+section.rounded,
+.rounded.border {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: var(--blade-ink) !important;
+  border-color: #b4becb !important;
 }
