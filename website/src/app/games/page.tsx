@@ -1,9 +1,7 @@
-'use client';
+﻿'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { AuroraCoverFlow } from '@/components/AuroraCoverFlow';
-import { GameCover } from '@/components/GameCover';
+import { GameTiltCard } from '@/components/GameTiltCard';
 import { createClient } from '@/lib/supabase/client';
 import type { Game } from '@/lib/types';
 
@@ -13,75 +11,71 @@ export default function GamesPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    (async () => {
-      const { data } = await createClient().from('games').select('*').order('title');
+    let mounted = true;
+
+    async function loadGames() {
+      const { data, error } = await createClient()
+        .from('games')
+        .select('*')
+        .order('title');
+
+      if (!mounted) return;
+
+      if (error) {
+        console.error('Steam360 games loading error:', error.message);
+      }
+
       setGames((data as Game[] | null) ?? []);
       setLoading(false);
-    })();
+    }
+
+    void loadGames();
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  const filtered = games.filter((g) => g.title.toLowerCase().includes(search.toLowerCase()));
+  const filtered = games.filter((game) =>
+    game.title.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex-1">
           <h1 className="blade-title">Games Catalog</h1>
           <p className="mt-2 text-sm text-[var(--color-muted)]">
-            Supported titles, per-game EXE delta patches, and ShaoScore (SS) integrations.
+            Explore supported games and Steam360 achievement integrations.
           </p>
         </div>
+
         <input
           type="text"
           placeholder="Search games..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(event) => setSearch(event.target.value)}
           className="field w-full text-sm sm:w-64"
+          aria-label="Search games"
         />
       </div>
 
       {loading ? (
-        <p className="text-sm text-[var(--color-muted)]">Loading catalog...</p>
-      ) : games.length === 0 ? (
+        <p className="text-sm text-[var(--color-muted)]">
+          Loading games...
+        </p>
+      ) : filtered.length === 0 ? (
         <div className="panel p-6 text-sm text-[var(--color-muted)]">
-          No games in Supabase yet. Add rows to the <code className="text-white">games</code> table.
+          {games.length === 0
+            ? 'No games are currently available.'
+            : `No games match "${search}".`}
         </div>
       ) : (
-        <>
-          <AuroraCoverFlow games={games} />
-
-          {filtered.length === 0 ? (
-            <div className="panel p-6 text-sm text-[var(--color-muted)]">
-              No games match &ldquo;{search}&rdquo;.
-            </div>
-          ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((game) => (
-                <Link
-                  key={game.id}
-                  href={`/games/${encodeURIComponent(game.slug)}`}
-                  className="panel tile block overflow-hidden"
-                >
-                  <div className="p-4 pb-0">
-                    <GameCover game={game} className="aspect-[2/3] w-full" />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="pill pill-green">v{game.integration_version}</span>
-                      <span className="text-sm font-black text-[var(--color-xgreen-bright)]">
-                        {game.max_gamerscore}SS
-                      </span>
-                    </div>
-                    <h2 className="mt-3 text-lg font-bold text-white">{game.title}</h2>
-                    <p className="mt-1 line-clamp-2 text-sm text-[var(--color-muted)]">
-                      {game.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </>
+        <div className="game-tilt-grid">
+          {filtered.map((game) => (
+            <GameTiltCard key={game.id} game={game} />
+          ))}
+        </div>
       )}
     </div>
   );

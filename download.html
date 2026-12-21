@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShaoScore — Undertale Edition</title>
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: "Courier New", Courier, monospace;
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      border: 4px solid #fff;
+      padding: 2rem;
+      background: #000;
+    }
+    h1, h2 {
+      color: #ff0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0;
+    }
+    h2 {
+      margin-top: 1.8rem;
+      font-size: 1.15rem;
+      border-bottom: 2px solid #fff;
+      padding-bottom: 0.3rem;
+    }
+    .btn {
+      display: inline-block;
+      margin: 1rem 0;
+      padding: 0.85rem 1.6rem;
+      background: #000;
+      color: #ff0;
+      border: 3px solid #ff0;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn:hover {
+      background: #ff0;
+      color: #000;
+    }
+    code {
+      background: #1a1a1a;
+      color: #00e5ff;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid #444;
+    }
+    ol, ul {
+      padding-left: 1.4rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>* Undertale — ShaoScore Edition</h1>
+    <p>
+      Play Undertale with automatic achievement syncing while keeping your normal saves completely untouched.
+    </p>
+
+    <a class="btn" href="https://github.com/ShaoKhanPichi/Steam360/releases/latest/download/ShaoScore-Release.zip" download>* Download ShaoScore-Release.zip (Windows)</a>
+
+    <h2>* How to Install &amp; Play</h2>
+    <ol>
+      <li><strong>Download &amp; Extract:</strong> Unzip <code>ShaoScore-Release.zip</code> directly into your Undertale folder (right next to <code>UNDERTALE.exe</code>).</li>
+      <li><strong>Launch:</strong> Double-click <code>Play_ShaoScore.bat</code> instead of launching Undertale normally.</li>
+      <li><strong>First-Time Login:</strong>
+        <ul>
+          <li>Use the <strong>Sign Up</strong> tab to register with email, username, and password.</li>
+          <li>Use the <strong>Login</strong> tab with your username and password.</li>
+          <li>Click <strong>Offline</strong> to play without syncing.</li>
+        </ul>
+      </li>
+      <li><strong>Play Normally:</strong> Your login is saved automatically. Achievements sync silently when you start and close the game.</li>
+    </ol>
+
+    <h2>* Troubleshooting</h2>
+    <ul>
+      <li><strong>Switch accounts:</strong> Delete <code>%LOCALAPPDATA%\UNDERTALE\shao_auth.dat</code> and run <code>Play_ShaoScore.bat</code> again.</li>
+      <li><strong>Script won't start:</strong> Make sure both <code>Play_ShaoScore.bat</code> and <code>sync_shaoscore.ps1</code> are in the exact same folder as <code>UNDERTALE.exe</code>.</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { getPatcherReleases } from '@/lib/supabase/queries';
 import type { PatcherRelease } from '@/lib/types';
 
+const OFFICIAL_DELTA_PATCHER_URL = 'https://github.com/marco-calautti/DeltaPatcher/releases';
 const ENV_DELTA_PATCHER_URL = process.env.NEXT_PUBLIC_DELTA_PATCHER_URL?.trim() || '';
 
 export default function DownloadsPage() {
@@ -18,7 +19,7 @@ export default function DownloadsPage() {
   }, []);
 
   const latestRelease = releases.find((r) => r.is_latest) ?? releases[0] ?? null;
-  const primaryDeltaPatcherUrl = ENV_DELTA_PATCHER_URL || latestRelease?.download_url || '';
+  const primaryDeltaPatcherUrl = ENV_DELTA_PATCHER_URL || OFFICIAL_DELTA_PATCHER_URL;
 
   return (
     <div className="space-y-6">
@@ -31,8 +32,8 @@ export default function DownloadsPage() {
           </p>
         </div>
         {primaryDeltaPatcherUrl ? (
-          <a href={primaryDeltaPatcherUrl} className="btn btn-green">
-            Download Delta Patcher
+          <a href={primaryDeltaPatcherUrl} className="btn btn-green" target="_blank" rel="noopener noreferrer">
+            Download Delta Patcher (Official)
           </a>
         ) : null}
       </div>
@@ -53,8 +54,8 @@ export default function DownloadsPage() {
           No delta patcher releases published yet in <code className="text-white">patcher_releases</code>.
           {primaryDeltaPatcherUrl ? (
             <div className="mt-3">
-              <a href={primaryDeltaPatcherUrl} className="btn btn-green">
-                Go to Delta Patcher Download
+              <a href={primaryDeltaPatcherUrl} className="btn btn-green" target="_blank" rel="noopener noreferrer">
+                Go to Official Delta Patcher Downloads
               </a>
             </div>
           ) : null}
