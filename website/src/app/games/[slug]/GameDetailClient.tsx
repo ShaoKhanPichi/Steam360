@@ -54,3 +54,4 @@ export default function GameDetailClient(props: GameDetailProps) {
     </div>
   );
 }
+
