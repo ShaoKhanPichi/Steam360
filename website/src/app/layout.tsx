@@ -13,25 +13,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="relative min-h-screen font-sans text-[#f2f5f2] antialiased">
+      <body className="blades-light relative min-h-screen font-sans text-slate-900 antialiased">
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-35"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-60"
         >
           <img
-            src={`${BASE_PATH}/blades/dark/wing_big.svg`}
+            src={`${BASE_PATH}/blades/light/wing.svg`}
             alt=""
-            className="absolute -left-24 top-16 h-[75vh] w-auto select-none object-contain mix-blend-screen"
+            className="absolute -left-24 top-16 h-[75vh] w-auto select-none object-contain"
           />
           <img
-            src={`${BASE_PATH}/blades/dark/wing_big_rt.svg`}
+            src={`${BASE_PATH}/blades/light/wing_rt.svg`}
             alt=""
-            className="absolute -right-24 top-20 h-[75vh] w-auto select-none object-contain mix-blend-screen"
+            className="absolute -right-24 top-20 h-[75vh] w-auto select-none object-contain"
           />
         </div>
         <BladesNav />
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs text-muted">
+        <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs text-slate-600">
           Steam360 is an independent fan project and is not affiliated with Valve or Microsoft.
         </footer>
       </body>
