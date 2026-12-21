@@ -8,3 +8,47 @@
   --blades-text-main: #f4f7f4;
   --blades-text-muted: #b5c2b6;
 }
+
+/* shao-side-blades-fix */
+@media (min-width: 900px) {
+  .blades-shell,
+  nav[class*="blade"],
+  header:has(a[href*="/leaderboard"]) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    height: 100vh;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0.5rem;
+    padding: 1rem 0.75rem;
+    z-index: 40;
+    overflow-y: auto;
+  }
+  body:has(nav[class*="blade"]),
+  body:has(header:has(a[href*="/leaderboard"])) {
+    padding-left: 220px;
+    overflow-x: hidden;
+  }
+}
+
+nav a,
+nav button,
+[class*="blade"] > * {
+  max-width: 100% !important;
+  width: auto;
+  flex: 0 0 auto !important;
+  background-size: cover !important;
+  background-position: center !important;
+  white-space: nowrap;
+}
+
+/* Keep large decorative side arcs from overflowing or doubling */
+body::before,
+body::after {
+  max-width: 18vw;
+  pointer-events: none;
+}

@@ -1,5 +1,4 @@
-﻿'use client';
-
+﻿"use client";
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
@@ -7,6 +6,11 @@ import type { Profile } from '@/lib/types';
 import PublicProfileAchievements from "@/components/PublicProfileAchievements";
 
 export default function ProfilePage() {
+  const [requestedUser, setRequestedUser] = useState<string>("");
+  useEffect(() => {
+    const u = new URLSearchParams(window.location.search).get("u")?.trim() ?? "";
+    setRequestedUser(u);
+  }, []);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
@@ -88,3 +92,6 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+
+
