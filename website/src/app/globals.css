@@ -789,3 +789,11 @@ body::after {
     transition: none !important;
   }
 }
+
+/* shao-blade-fix */
+nav a, nav button, [class*="blade"] {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

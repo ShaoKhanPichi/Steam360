@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,7 +8,6 @@ const navItems = [
   { href: '/games', label: 'Games' },
   { href: '/leaderboard', label: 'Leaderboard' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/downloads', label: 'Downloads' },
 ];
 
 // trailingSlash: true makes usePathname() return "/games/", so normalise before comparing.

@@ -9,7 +9,6 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/Steam360";
 const BLADES = [
   { href: "/dashboard", label: "Dashboard", blade: 1 },
   { href: "/games", label: "Games", blade: 2 },
-  { href: "/downloads", label: "Downloads", blade: 3 },
   { href: "/leaderboard", label: "Leaderboard", blade: 4 },
   { href: "/profile", label: "Profile", blade: 5 },
 ];
@@ -96,3 +95,4 @@ export function BladesNav() {
     </header>
   );
 }
+

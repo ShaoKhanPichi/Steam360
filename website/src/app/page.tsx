@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { FeaturedGames } from '@/components/FeaturedGames';
 
 export default function HomePage() {
@@ -15,9 +15,6 @@ export default function HomePage() {
             achievement integrations to the games you already own.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/downloads" className="btn btn-green">
-              Download Windows Patcher
-            </Link>
             <Link href="/games" className="btn btn-silver">
               Browse Games Catalog
             </Link>
