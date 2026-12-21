@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import Link from "next/link";
 
 import { useEffect, useState } from 'react';
 import { getLeaderboard, type LeaderboardEntry } from '@/lib/supabase/queries';
@@ -35,7 +36,7 @@ export default function LeaderboardPage() {
               <div className="flex min-w-0 items-center gap-4">
                 <span className="w-8 text-right text-lg font-semibold text-silver">{i + 1}</span>
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-white">{row.username}</p>
+                  <p className="truncate font-semibold text-white"><Link href={`/profile?u=${encodeURIComponent(row.username)}`} className="text-emerald-300 underline hover:text-emerald-200">{row.username}</Link></p>
                   <p className="text-xs text-muted">{row.verified_unlock_count} verified unlocks</p>
                 </div>
               </div>
@@ -47,3 +48,4 @@ export default function LeaderboardPage() {
     </div>
   );
 }
+
